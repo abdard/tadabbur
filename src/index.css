@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-2: #f2efe8;
+  --ink: #142620;
+  --muted: #566860;
+  --line: rgba(20, 38, 32, 0.12);
+  --accent: #1d4d3e;
+  --gold: #b58938;
+}
+
+.dark {
+  --bg: #0c1412;
+  --surface: #131e1b;
+  --surface-2: #1b2a26;
+  --ink: #efece4;
+  --muted: #98aba3;
+  --line: rgba(239, 236, 228, 0.12);
+  --accent: #3c8c72;
+  --gold: #d4a955;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-arabic {
+  font-family: "Amiri", "Traditional Arabic", serif;
+  line-height: 2.35;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
