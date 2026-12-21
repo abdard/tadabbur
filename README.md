@@ -4,11 +4,11 @@ Tadabbur is an ad-free digital Al-Qur'an reader and Indonesian Kemenag RI prayer
 
 ## Features
 
-- **114 Complete Surahs**: Search by surah name, Indonesian meaning, or surah number (`/` shortcut), and filter by Makkiyah or Madaniyah.
-- **Calm Mushaf Reading Experience**: Classical `Amiri` Arabic typography with adjustable font sizes (`S` / `M` / `L` / `XL`), optional Latin transliteration and Kemenag RI translation toggles (for pure mushaf/memorization mode), and a gentle Night Reading Mode.
-- **Audio Murottal (5 Qaris)**: Play individual verses or a full surah from 5 renowned Qaris (*Misyari Rasyid Al-Afasi, Abdurrahman as-Sudais, Abdullah Al-Juhany, Abdul Muhsin Al-Qasim, Ibrahim Al-Dossari*).
-- **Last-Read Bookmark & Shareable Verses**: Save your last read verse in `localStorage` to jump back immediately, and copy any verse (Arabic + Indonesian translation + reference) in one click.
-- **Kemenag RI Prayer Schedule (`method=20`)**: Live countdown to the next prayer time, Hijri date display, and 20 major Indonesian cities saved locally.
+- **114 Complete Surahs & 30 Juz (ODOJ)**: Search by surah name, Indonesian meaning, or number (`/` shortcut), filter Makkiyah/Madaniyah, or jump straight to any of the 30 Juz.
+- **Calm Mushaf Reading Experience**: Classical `Amiri` Arabic typography (`S / M / L / XL`), optional Latin & Kemenag RI translation toggles, on-demand **Tafsir Resmi Kemenag RI** per verse, memoized `AyatCard` with `content-visibility: auto`, and a gentle Night Reading Mode.
+- **Auto-Next Audio Murottal (5 Qaris)**: Play individual verses with automatic progression & smooth auto-scroll (`Auto-Lanjut`) or full surah audio from 5 renowned Qaris.
+- **Favorites, Last-Read Bookmark, PNG Share Cards & Digital Tasbih**: Save favorite verses, jump back to your last-read verse, export any verse as a clean `1080×1350` PNG card via pure HTML5 Canvas (ready for WhatsApp Status / IG Story), and use the built-in Digital Tasbih (`33 / 99 / Free`).
+- **Kemenag RI Prayer Schedule (`method=20`) + GPS**: Live countdown to the next prayer time, Hijri date display, 20 major Indonesian cities, and one-tap browser GPS location support.
 
 ## Tech stack
 
