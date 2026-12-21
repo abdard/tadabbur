@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAyatShareText, toArabicDigits } from "./equran";
+import { JUZ_STARTS, formatAyatShareText, toArabicDigits } from "./equran";
 import { formatCountdown, getNextPrayer, type PrayerTimings } from "./prayer";
 
 const SAMPLE_TIMINGS: PrayerTimings = {
@@ -29,6 +29,12 @@ describe("Tadabbur EQuran helpers", () => {
     });
     expect(out).toContain("QS. Al-Fatihah: 1");
     expect(out).toContain("Dengan nama Allah");
+  });
+
+  it("contains all 30 Juz markers in valid sequential order", () => {
+    expect(JUZ_STARTS).toHaveLength(30);
+    expect(JUZ_STARTS[0]).toMatchObject({ juz: 1, surahNomor: 1, ayatNomor: 1 });
+    expect(JUZ_STARTS[29]).toMatchObject({ juz: 30, surahNomor: 78, ayatNomor: 1 });
   });
 });
 

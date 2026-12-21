@@ -154,3 +154,65 @@ export async function fetchPrayerSchedule(city: string): Promise<PrayerSchedule>
   }
   return schedule;
 }
+
+export async function fetchPrayerScheduleByCoords(
+  latitude: number,
+  longitude: number
+): Promise<PrayerSchedule> {
+  const today = new Date();
+  const dd = String(today.getDate()).padStart(2, "0");
+  const mm = String(today.getMonth() + 1).padStart(2, "0");
+  const yyyy = today.getFullYear();
+  const dateParam = `${dd}-${mm}-${yyyy}`;
+  const latFixed = latitude.toFixed(2);
+  const lngFixed = longitude.toFixed(2);
+  const cacheKey = `${PRAYER_CACHE_PREFIX}gps_${latFixed}_${lngFixed}_${dateParam}`;
+
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) return JSON.parse(raw) as PrayerSchedule;
+  } catch {
+    // Ignore storage error
+  }
+
+  const url = `https://api.aladhan.com/v1/timings/${dateParam}?latitude=${encodeURIComponent(
+    String(latitude)
+  )}&longitude=${encodeURIComponent(String(longitude))}&method=20`;
+
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Gagal memuat jadwal sholat berdasarkan lokasi GPS");
+
+  const json = (await res.json()) as {
+    data: {
+      timings: PrayerTimings;
+      date: {
+        readable: string;
+        hijri: { day: string; month: { en: string }; year: string };
+      };
+    };
+  };
+
+  const t = json.data.timings;
+  const h = json.data.date.hijri;
+  const schedule: PrayerSchedule = {
+    city: `Lokasi GPS (${latFixed}, ${lngFixed})`,
+    readableDate: json.data.date.readable,
+    hijriDate: `${h.day} ${h.month.en} ${h.year} H`,
+    timings: {
+      Imsak: cleanTime(t.Imsak),
+      Fajr: cleanTime(t.Fajr),
+      Sunrise: cleanTime(t.Sunrise),
+      Dhuhr: cleanTime(t.Dhuhr),
+      Asr: cleanTime(t.Asr),
+      Maghrib: cleanTime(t.Maghrib),
+      Isha: cleanTime(t.Isha),
+    },
+  };
+
+  try {
+    sessionStorage.setItem(cacheKey, JSON.stringify(schedule));
+  } catch {
+    // Ignore quota
+  }
+  return schedule;
+}
