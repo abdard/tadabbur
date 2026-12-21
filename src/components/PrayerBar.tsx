@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, MapPin } from "lucide-react";
+import { Clock, Loader2, LocateFixed, MapPin } from "lucide-react";
 import {
   FIVE_PRAYERS,
   INDONESIAN_CITIES,
@@ -11,6 +11,8 @@ import {
 interface PrayerBarProps {
   city: string;
   onCityChange: (city: string) => void;
+  onDetectGps: () => void;
+  detectingGps: boolean;
   schedule: PrayerSchedule | null;
   loading: boolean;
 }
@@ -18,6 +20,8 @@ interface PrayerBarProps {
 export function PrayerBar({
   city,
   onCityChange,
+  onDetectGps,
+  detectingGps,
   schedule,
   loading,
 }: PrayerBarProps) {
@@ -29,12 +33,13 @@ export function PrayerBar({
   }, []);
 
   const nextPrayer = schedule ? getNextPrayer(schedule.timings, now) : null;
+  const isGpsLabel = schedule?.city.startsWith("Lokasi GPS");
 
   return (
     <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5 space-y-3.5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-2.5">
             <MapPin className="h-3.5 w-3.5 text-[var(--gold)]" />
             <select
               value={city}
@@ -49,6 +54,21 @@ export function PrayerBar({
               ))}
             </select>
           </div>
+
+          <button
+            type="button"
+            disabled={detectingGps}
+            onClick={onDetectGps}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-2.5 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] disabled:opacity-50"
+            title="Gunakan koordinat GPS untuk jadwal sholat akurat di kecamatanku"
+          >
+            {detectingGps ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--accent)]" />
+            ) : (
+              <LocateFixed className="h-3.5 w-3.5 text-[var(--accent)]" />
+            )}
+            <span>{isGpsLabel ? "GPS Aktif" : "GPS"}</span>
+          </button>
 
           {schedule && (
             <span className="text-xs font-medium text-[var(--muted)]">
